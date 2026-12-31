@@ -207,7 +207,7 @@ function profileChart(p){
  renderProfile(p);
  const coord=pt=>pt.map(v=>v.toFixed(0)).join(', ');
  const source=p.custom?'10 m display grid, bilinear interpolation':'1 m raster sampled every 5 m';
- $('profileMeta').textContent=`${source} · A ${coord(p.start)} → B ${coord(p.end)} (BNG). Axes scale independently. Chart angle does not show slope.`;
+ $('profileMeta').textContent=`${source} · A ${coord(p.start)} → B ${coord(p.end)} (BNG). Axes scale independently.`;
  drawSection();render();
 }
 function updateDrawing(){
