@@ -10,6 +10,8 @@ Civil parish boundaries: Office for National Statistics, December 2025. Contains
 
 Three.js: MIT licence; see vendor/THREE-LICENSE.txt.
 
+Albert Sans variable fonts (Latin and Latin Extended), © 2021 The Albert Sans Project Authors, SIL Open Font License 1.1. See vendor/ALBERT-SANS-LICENSE.txt. Distributed via @fontsource-variable/albert-sans 6.0.0.
+
 Ratcliffe-on-Soar's Red Hill photo-location reference: Alan Murray-Rust, 28 April 2024, Geograph photograph 7762460, CC BY-SA 2.0. https://www.geograph.org.uk/photo/7762460 . The photograph itself is not reproduced in this repository.
 
 This repository does not apply a blanket licence to third-party datasets or the author's text. Retain the respective source acknowledgements when reusing material.

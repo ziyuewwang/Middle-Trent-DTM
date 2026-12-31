@@ -1,18 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Middle Trent · Terrain viewer</title><link rel="stylesheet" href="viewer.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Middle Trent · Terrain viewer</title>
+  <link rel="preload" as="font" type="font/woff2" href="vendor/albert-sans-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="viewer.css?v=jaida-1">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
 <body>
 <main>
- <nav id="sites" aria-label="Choose comparison site"></nav>
- <header><div><h1 id="name">Loading terrain…</h1><p id="element"></p></div></header>
- <div class="toolbar">
-  <button id="explore" aria-pressed="false">Enable rotation & zoom</button><button id="top">Plan view</button><button id="reset">Reset</button>
-  <label>Vertical scale <select id="exaggeration"><option value="1">1× true scale</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5" selected>5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option></select></label>
-  <label><input id="wire" type="checkbox" checked> Wireframe</label>
- </div>
- <div id="scene"><div class="scene-head"><span id="areaTitle"></span><div id="scaleBadge">3 × 3 km · height exaggerated 5×</div></div><p id="status" role="status">Loading local terrain data…</p><div id="readout">Point at terrain to inspect the 10 m display surface</div></div>
- <div class="layers"><label><input id="water" type="checkbox" checked><i class="swatch water"></i>Modern watercourses</label><label><input id="palaeo" type="checkbox" checked><i class="swatch palaeo"></i>ADS palaeochannel records (undated)</label><label><input id="section" type="checkbox" checked><i class="swatch section"></i>Profile</label><label id="boundaryControl" hidden><input id="boundary" type="checkbox" checked><i class="swatch boundary"></i>Modern civil parish (Dec 2025)</label><span class="landmark-key"><i class="landmark-dot"></i><span id="landmark"></span></span><span class="legend"><i></i><span id="range"></span> m OD</span></div>
- <p id="boundaryCaption" class="small" hidden></p><div class="profile-controls"><label>Section <select id="profile"></select></label><button id="custom">Draw a section: choose A, then B</button><button id="image">Save terrain PNG</button></div>
- <svg id="chart" viewBox="0 0 900 160" role="img" aria-label="Elevation profile"></svg><p id="profileMeta" class="small"></p>
- <details hidden><summary aria-label="Expand or collapse reference details"></summary><p id="anchor"></p><p id="metrics"></p><label>Inspect an ADS record <select id="record"></select></label><p id="recordInfo"></p><p class="small">Orange outlines locate recorded features, not a simultaneous network of active channels. Blue lines locate modern river, stream and canal centre-lines; they do not show water depth or channel width.</p></details>
- <footer>Terrain: Environment Agency LIDAR Composite DTM, 1 m, OGL. Display: 10 m block means. EPSG:27700; heights m OD. Palaeochannels: © Steve Baker (2006), ADS / English Heritage ALSF. Watercourses: © OpenStreetMap contributors, ODbL.<span id="boundaryCredit" hidden> Parish boundary: ONS, December 2025. Contains OS and National Statistics data © Crown copyright and database right 2025.</span></footer>
-</main><script type="module" src="viewer.js?v=20260925-alignment"></script></body></html>
+  <header>
+    <div class="heading">
+      <h1 id="name" aria-live="polite">Loading terrain…</h1>
+      <p id="element"></p>
+    </div>
+    <nav id="sites" aria-label="Choose comparison site"></nav>
+  </header>
+  <div class="toolbar" role="group" aria-label="Terrain controls">
+    <div class="view-controls">
+      <button id="explore" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1-1 8M4 3v6h6"/><circle cx="12" cy="12" r="2"/></svg><span>Enable rotation &amp; zoom</span></button>
+      <button id="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m7 16 5-10 5 10-5-2z"/></svg>Plan view</button>
+      <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset</button>
+    </div>
+    <div class="display-controls">
+      <label>Vertical scale
+        <select id="exaggeration">
+          <option value="1">1× true scale</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5" selected>5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option>
+        </select>
+      </label>
+      <label><input id="wire" type="checkbox" checked>Wireframe</label>
+    </div>
+  </div>
+  <div id="scene">
+    <div class="scene-head"><span id="areaTitle"></span><span id="scaleBadge">3 × 3 km · height exaggerated 5×</span></div>
+    <p id="status" role="status">Loading terrain…</p>
+    <div class="scene-foot"><span id="readout">Point for elevation · 10 m grid</span><span id="gridKey">Grid: 500 m</span></div>
+  </div>
+  <div class="map-key">
+    <div class="layers" role="group" aria-label="Map layers">
+      <label><input id="water" type="checkbox" checked><i class="swatch water"></i>Modern watercourses</label>
+      <label><input id="palaeo" type="checkbox" checked><i class="swatch palaeo"></i>ADS palaeochannel records (undated)</label>
+      <label><input id="section" type="checkbox" checked><i class="swatch section"></i>Profile</label>
+      <label id="boundaryControl" hidden><input id="boundary" type="checkbox" checked><i class="swatch boundary"></i>Modern civil parish (Dec 2025)</label>
+    </div>
+    <div class="key-info">
+      <span class="landmark-key"><i class="landmark-dot"></i><span id="landmark"></span></span>
+      <span class="legend"><i></i><span><span id="range"></span> m OD</span></span>
+    </div>
+    <p id="boundaryCaption" class="small" hidden></p>
+  </div>
+  <section class="profile-panel" aria-labelledby="profileTitle">
+    <div class="profile-controls">
+      <h2 id="profileTitle">Elevation profile</h2>
+      <button id="custom" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="m7 16 10-8"/></svg><span>Draw a section</span></button>
+      <button id="image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save terrain PNG</button>
+    </div>
+    <label class="profile-select"><span>Section</span> <select id="profile"></select></label>
+    <svg id="chart" role="img" aria-label="Elevation profile"></svg>
+    <p id="profileMeta" class="small"></p>
+  </section>
+  <details hidden><summary aria-label="Expand or collapse reference details"></summary><p id="anchor"></p><p id="metrics"></p><label>Inspect an ADS record <select id="record"></select></label><p id="recordInfo"></p><p class="small">Orange outlines locate recorded features, not a simultaneous network of active channels. Blue lines locate modern river, stream and canal centre-lines; they do not show water depth or channel width.</p></details>
+  <footer>Environment Agency LiDAR Composite DTM, 1 m (OGL). Displayed at 10 m (block means), EPSG:27700, m OD. Palaeochannels © Steve Baker (2006), ADS / English Heritage ALSF. Watercourses © OpenStreetMap contributors (ODbL).<span id="boundaryCredit" hidden> Parishes: ONS, Dec 2025. Contains OS and National Statistics data © Crown copyright and database right 2025.</span></footer>
+</main>
+<script type="module" src="viewer.js?v=jaida-1"></script>
+</body>
+</html>
